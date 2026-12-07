@@ -6,54 +6,34 @@ The analysis integrated **four independent GEO datasets** for screening, followe
 
 ---
 
-##  Workflow Overview
+## 📊 Workflow Overview
 
-### 1. Screening Phase (GEO Datasets)
-*   **Data Acquisition**: Four independent HCC/LIHC transcriptomic datasets were downloaded from the GEO database.
-*   **Differential Expression**: Volcano plots were generated to screen differentially expressed genes (DEGs) between tumor and normal samples.
-*   **Biomarker Identification**: LASSO regression and univariate/multivariate Cox regression analyses were performed to identify robust prognostic genes, ultimately identifying **AKR1B10**.
+The analytical pipeline is strictly divided into two phases, corresponding to the numbered R scripts in this repository:
 
-### 2. Validation Phase (TCGA Cohort)
-*   **Survival Analysis**: Kaplan-Meier curves were plotted based on the TCGA-LIHC cohort to evaluate overall survival between high- and low-expression groups.
-*   **Predictive Modeling**: A prognostic nomogram and calibration curve were constructed using TCGA clinical data to assess the clinical predictive value of AKR1B10.
+### Phase 1: Biomarker Screening (GEO Datasets)
+*   **01_geo_deg_volcano_plot.R**: Generated volcano plots to screen differentially expressed genes (DEGs) between tumor and normal samples across the GEO datasets.
+*   **02_geo_lasso_coefficient_screening.R**: Performed LASSO regression to reduce the dimensionality of DEGs and select the most robust features.
+*   **03_geo_univariate_and_multivariate_cox_analysis.R**: Conducted univariate and multivariate Cox regression analyses to identify independent prognostic genes, ultimately identifying **AKR1B10**.
+
+### Phase 2: Independent Validation (TCGA Cohort)
+*   **04_tcga_deg_expression_in_paired_samples.R**: Validated the differential expression of AKR1B10 in paired tumor and adjacent normal tissues from the TCGA-LIHC cohort.
+*   **05_tcga_km_curve_code.R**: Plotted Kaplan-Meier survival curves based on TCGA data to evaluate overall survival between high- and low-expression groups.
+*   **06_tcga_prognostic_nomogram.R**: Constructed a prognostic nomogram integrating AKR1B10 expression and clinical characteristics to predict patient survival.
+*   **07_tcga_calibration_curve.R**: Drew calibration curves to assess the predictive accuracy and clinical utility of the nomogram.
 
 ---
 
-##  Repository Structure
+## 📁 Repository Structure
 
 ```text
 ├── data/                       # Raw or processed expression matrices (if applicable)
 ├── scripts/
-│   ├── 01_GEO_data_preprocessing.R
-│   ├── 02_GEO_volcano_plot_DEGs.R
-│   ├── 03_GEO_LASSO_Cox_screening.R
-│   ├── 04_TCGA_KM_survival_analysis.R
-│   └── 05_TCGA_nomogram_calibration.R
+│   ├── 01_geo_deg_volcano_plot.R
+│   ├── 02_geo_lasso_coefficient_screening.R
+│   ├── 03_geo_univariate_and_multivariate_cox_analysis.R
+│   ├── 04_tcga_deg_expression_in_paired_samples.R
+│   ├── 05_tcga_km_curve_code.R
+│   ├── 06_tcga_prognostic_nomogram.R
+│   └── 07_tcga_calibration_curve.R
 ├── figures/                    # Output figures (volcano plots, KM curves, nomograms, etc.)
 └── README.md
-
----
-
-##  Required R Packages
-
-The following R packages are required to run the scripts:
-
-- `limma` / `edgeR` (for differential expression)
-- `glmnet` (for LASSO regression)
-- `survival` / `survminer` (for Kaplan-Meier and Cox analysis)
-- `rms` / `rmda` (for nomogram and calibration curve)
-- `ggplot2` (for data visualization)
-
----
-
-##  Usage
-
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/your_username/AKR1B10-LIHC-GEO-TCGA-Analysis.git
-2. Install the required R packages.
-3. Run the scripts in order:
-```r
-source("scripts/01_GEO_data_preprocessing.R")
-source("scripts/02_GEO_volcano_plot_DEGs.R")
-# ... continue with subsequent scripts
