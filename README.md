@@ -13,13 +13,13 @@ The analytical pipeline is strictly divided into two phases, corresponding to th
 ### Phase 1: Biomarker Screening (GEO Datasets)
 *   **01_geo_deg_volcano_plot.R**: Generated volcano plots to screen differentially expressed genes (DEGs) between tumor and normal samples across the GEO datasets.
 *   **02_geo_lasso_coefficient_screening.R**: Performed LASSO regression to reduce the dimensionality of DEGs and select the most robust features.
-*   **03_geo_univariate_and_multivariate_cox_analysis.R**: Conducted univariate and multivariate Cox regression analyses to identify independent prognostic genes, ultimately identifying **AKR1B10**.
+*   **03_geo_univariate_and_multivariate_cox_analysis.R**: Conducted univariate and multivariate Cox regression analyses to identify independent prognostic genes.
 
 ### Phase 2: Independent Validation (TCGA Cohort)
-*   **04_tcga_deg_expression_in_paired_samples.R**: Validated the differential expression of AKR1B10 in paired tumor and adjacent normal tissues from the TCGA-LIHC cohort.
+*   **04_tcga_deg_expression_in_paired_samples.R**: Validated the differential expression of the target gene in paired tumor and adjacent normal tissues from the TCGA-LIHC cohort.
 *   **05_tcga_km_curve_code.R**: Plotted Kaplan-Meier survival curves based on TCGA data to evaluate overall survival between high- and low-expression groups.
-*   **06_tcga_prognostic_nomogram.R**: Constructed a prognostic nomogram integrating AKR1B10 expression and clinical characteristics to predict patient survival.
-*   **07_tcga_calibration_curve.R**: Drew calibration curves to assess the predictive accuracy and clinical utility of the nomogram.
+*   **06_tcga_prognostic_nomogram.R**: Constructed a prognostic nomogram integrating the expression of the target gene and clinical characteristics to predict patient survival.
+*   **07_tcga_calibration_curve.R**: Plotted calibration curves to assess the predictive accuracy and clinical utility of the nomogram.
 
 ---
 
