@@ -1,4 +1,5 @@
 # AKR1B10-LIHC-GEO-TCGA-Analysis
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24935242.svg)](https://doi.org/10.5281/zenodo.24935242)
 
 This repository contains the R scripts and analytical workflow used to identify and validate **AKR1B10** as a potential prognostic biomarker in hepatocellular carcinoma (HCC/LIHC). 
 
